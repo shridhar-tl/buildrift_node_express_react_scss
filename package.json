@@ -1,0 +1,63 @@
+{
+    "name": "buildrift-node-express-react-scss",
+    "private": true,
+    "version": "0.1.0",
+    "description": "Buildrift scaffolding template for a Node.js Express backend + React + Vite frontend project using SCSS.",
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "build": "concurrently \"pnpm run build:web\" \"pnpm run build:backend\"",
+        "build:backend": "tsup --config tsup.backend.ts",
+        "build:web": "tsc -b tsconfig.app.json && vite build",
+        "format": "prettier --check .",
+        "format:fix": "prettier --write .",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "preview": "vite preview",
+        "setup:certs": "node --import=tsx scripts/setup-certs.ts",
+        "start": "pnpm run setup:certs && concurrently \"pnpm run start:web\" \"pnpm run start:backend\"",
+        "start:backend": "nodemon --watch backend --ext ts --exec \"node --import=tsx --nolazy backend/server.ts\"",
+        "start:web": "vite --force",
+        "typecheck": "tsc -b --noEmit"
+    },
+    "dependencies": {
+        "classnames": "^2.5.1",
+        "cors": "^2.8.6",
+        "dotenv": "^17.4.2",
+        "express": "^5.2.1",
+        "fluxo-ui": "^0.2.0",
+        "jsonwebtoken": "^9.0.3",
+        "morgan": "^1.10.1",
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/morgan": "^1.9.10",
+        "@types/node": "^25.6.0",
+        "@types/react": "^19.2.14",
+        "@types/react-dom": "^19.2.3",
+        "@vitejs/plugin-react": "^6.0.1",
+        "concurrently": "^9.2.1",
+        "eslint": "^10.2.1",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.2",
+        "eslint-plugin-unused-imports": "^4.4.1",
+        "globals": "^17.5.0",
+        "mkcert": "^3.2.0",
+        "nodemon": "^3.1.14",
+        "prettier": "^3.8.3",
+        "sass": "^1.99.0",
+        "tsup": "^8.5.1",
+        "tsx": "^4.21.0",
+        "typescript": "~6.0.3",
+        "typescript-eslint": "^8.59.0",
+        "vite": "^8.0.9",
+        "vite-plugin-svgr": "^5.2.0"
+    }
+}

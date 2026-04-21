@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.local
+.cert
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+*.log
+.tsbuildinfo

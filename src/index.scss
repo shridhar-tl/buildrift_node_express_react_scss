@@ -1,0 +1,58 @@
+@import 'fluxo-ui/styles';
+
+:root {
+    --font-family-sans: 'Inter', 'system-ui', sans-serif;
+    --color-accent: #6366f1;
+    --color-accent-hover: #4f46e5;
+    --app-bg: #f8fafc;
+    --app-bg-2: #f1f5f9;
+    --app-text: #0f172a;
+    --app-text-dim: #64748b;
+    --app-border: #e2e8f0;
+    color-scheme: light;
+}
+
+body.mode-dark {
+    --app-bg: #0a0f1e;
+    --app-bg-2: #11141d;
+    --app-text: #f1f5f9;
+    --app-text-dim: #94a3b8;
+    --app-border: rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+}
+
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-family-sans);
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+button, [role='button'], a { cursor: pointer; }
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+}
+
+.app-title {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.app-tagline {
+    margin: 0;
+    color: var(--app-text-dim);
+    font-size: 16px;
+    line-height: 1.6;
+}
